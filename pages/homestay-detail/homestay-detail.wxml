@@ -1,0 +1,385 @@
+<view class="page">
+  <view
+    class="nav-fixed"
+    style="padding-top: {{statusBarH}}px;"
+  >
+    <view class="nav-inner" style="height: {{navH}}px;">
+      <view class="nav-back" catchtap="onBack">
+        <text class="nav-back-t" selectable="{{false}}">{{backChar}}</text>
+      </view>
+      <view class="nav-actions" style="padding-right: {{menuRightGap}}px;">
+        <view class="nav-heart">
+          <text class="nh-ico">{{heartChar}}</text>
+          <text class="nh-num">{{heartCount}}</text>
+        </view>
+        <button class="nav-share" open-type="share">分享</button>
+      </view>
+    </view>
+  </view>
+
+  <view class="hero-wrap">
+    <swiper
+      class="hero-swiper"
+      circular="{{true}}"
+      bindchange="onSwiperChange"
+      indicator-dots="{{false}}"
+    >
+      <swiper-item wx:for="{{gallery}}" wx:for-index="gi" wx:key="gi">
+        <image class="hero-img" src="{{item}}" mode="aspectFill" />
+      </swiper-item>
+    </swiper>
+    <view class="hero-tabs">
+      <scroll-view class="hero-tab-scroll" scroll-x show-scrollbar="{{false}}">
+        <view class="hero-tab-inner">
+          <text wx:for="{{heroTabs}}" wx:key="*this" class="hero-tab">{{item}}</text>
+        </view>
+      </scroll-view>
+    </view>
+  </view>
+
+  <view class="body">
+    <view class="card info-card">
+      <text class="d-title">{{title}}</text>
+      <view class="d-badges">
+        <view class="badge-orange">优选民宿</view>
+        <view class="badge-soft">{{subBanner}}</view>
+      </view>
+      <view class="d-tags">
+        <text wx:for="{{tags}}" wx:key="*this" class="d-tag">{{item}}</text>
+      </view>
+      <view class="d-row2">
+        <view class="d-rate-box">
+          <view class="d-rate-line">
+            <text class="d-star">★</text>
+            <text class="d-rn">{{rating}}</text>
+            <text class="d-rt">{{ratingTxt}}</text>
+            <text class="d-rc">{{reviewCount}}条</text>
+            <text class="d-arr">›</text>
+          </view>
+          <text class="d-quote">"{{quote}}"</text>
+        </view>
+        <view class="d-loc-box">
+          <text class="d-dist">{{district}}</text>
+          <text class="d-pin">{{pinChar}}</text>
+          <text class="d-addr">{{addrShort}}</text>
+          <text class="d-map">地图</text>
+        </view>
+      </view>
+    </view>
+
+    <view class="card book-card">
+      <view class="bk-coupon">
+        <text class="bk-g">{{giftChar}}</text>
+        <text class="bk-cp-t">连住专享券</text>
+        <text class="bk-cp-r">已领取 ></text>
+      </view>
+      <view class="bk-dates">
+        <picker
+          class="bk-pick"
+          mode="date"
+          value="{{checkInKey}}"
+          start="{{todayKey}}"
+          bindchange="onCheckInPick"
+        >
+          <view class="bk-d-col">
+            <text class="bk-d-main">{{checkInLine}}</text>
+          </view>
+        </picker>
+        <view class="bk-d-mid">
+          <text class="bk-night">共{{nights}}晚</text>
+        </view>
+        <picker
+          class="bk-pick"
+          mode="date"
+          value="{{checkOutKey}}"
+          start="{{checkOutKeyMin}}"
+          bindchange="onCheckOutPick"
+        >
+          <view class="bk-d-col ar">
+            <text class="bk-d-main">{{checkOutLine}}</text>
+          </view>
+        </picker>
+      </view>
+    </view>
+
+    <view class="card room-card">
+      <view class="rm-row">
+        <image class="rm-thumb" src="{{suiteThumb}}" mode="aspectFill" />
+        <view class="rm-main">
+          <text class="rm-title">{{suiteTitle}} ›</text>
+          <text class="rm-spec">{{suiteSpec}}</text>
+          <text class="rm-perk">{{suitePerks}}</text>
+          <view class="rm-meta">
+            <text class="rm-tag">立即确认</text>
+          </view>
+          <view class="rm-price-row">
+            <text class="rm-price">¥{{price}}</text>
+            <view class="rm-save">已省¥{{save}} ></view>
+            <view class="rm-trip">出行特惠</view>
+          </view>
+        </view>
+        <view class="rm-book" bindtap="onBookTap">订</view>
+      </view>
+    </view>
+
+    <view class="card oth-card">
+      <view class="oth-head">
+        <text class="oth-head-t">同房东附近其他房源</text>
+        <text class="oth-info">{{infoChar}}</text>
+      </view>
+      <view
+        wx:for="{{otherListings}}"
+        wx:key="id"
+        class="oth-item"
+        data-id="{{item.id}}"
+        bindtap="onNearRoomTap"
+      >
+        <view class="oth-thumb-wrap">
+          <image class="oth-thumb" src="{{item.thumb}}" mode="aspectFill" />
+          <view wx:if="{{item.ribbon}}" class="oth-ribbon">{{item.ribbon}}</view>
+        </view>
+        <view class="oth-main">
+          <text class="oth-title">{{item.title}} ></text>
+          <text class="oth-spec">{{item.spec}}</text>
+          <text class="oth-perk">{{item.perk}}</text>
+          <view class="oth-tags">
+            <text class="oth-tag">立即确认</text>
+            <block wx:if="{{item.showSave}}">
+              <view class="oth-save">已省¥{{item.saveAmt}} ></view>
+              <view class="oth-trip">出行特惠</view>
+            </block>
+          </view>
+          <view class="oth-bot">
+            <text class="oth-price">¥{{item.price}}</text>
+            <view class="oth-book" catchtap="onBookTap">订</view>
+          </view>
+        </view>
+      </view>
+      <view class="oth-expand" bindtap="onExpandListings">
+        <text>展开查看全部房源</text>
+        <text class="oth-exp-arr">▼</text>
+      </view>
+    </view>
+
+    <view class="rev-wrap">
+      <view class="rev-head">
+        <text class="rev-h-tit">房客点评</text>
+        <text class="rev-h-link" bindtap="onAllReviews">全部{{reviewCount}}条 ></text>
+      </view>
+      <view class="rev-sum-card">
+        <view class="rev-sum-left">
+          <text class="rev-sum-star">★</text>
+          <text class="rev-sum-num">{{rating}}</text>
+          <text class="rev-sum-txt">{{ratingTxt}}</text>
+        </view>
+        <view class="rev-sum-right">
+          <view
+            wx:for="{{reviewDimRows}}"
+            wx:for-item="row"
+            wx:for-index="ri"
+            wx:key="ri"
+            class="rev-dim-row"
+          >
+            <block wx:for="{{row}}" wx:for-item="cell" wx:for-index="ci" wx:key="k">
+              <text class="rev-dim-cell">{{cell.k}} {{cell.v}}</text>
+              <text wx:if="{{ci < 2}}" class="rev-dim-sep">|</text>
+            </block>
+          </view>
+        </view>
+      </view>
+
+      <view class="rev-item">
+        <view class="rev-user-row">
+          <image class="rev-avatar" src="{{reviewUser.avatar}}" mode="aspectFill" />
+          <view class="rev-user-meta">
+            <text class="rev-uname">{{reviewUser.name}}</text>
+            <view class="rev-star-row">
+              <text wx:for="{{[1,2,3,4,5]}}" wx:key="*this" class="rev-si">★</text>
+            </view>
+            <text class="rev-stay">{{reviewUser.stayDate}}</text>
+          </view>
+        </view>
+        <view class="rev-hash-row">
+          <text wx:for="{{reviewUser.tags}}" wx:key="*this" class="rev-hash">#{{item}}</text>
+        </view>
+        <text class="rev-txt-body">{{reviewUser.text}}</text>
+        <view class="rev-photo-row">
+          <view
+            wx:for="{{reviewUser.photos}}"
+            wx:for-index="pi"
+            wx:key="*this"
+            class="rev-ph-box"
+          >
+            <image class="rev-ph-img" src="{{item}}" mode="aspectFill" />
+            <view wx:if="{{pi === reviewPhotoLast}}" class="rev-ph-mask">
+              <text class="rev-ph-cam">{{camChar}}</text>
+              <text class="rev-ph-n">{{reviewUser.photoMore}}</text>
+            </view>
+          </view>
+        </view>
+      </view>
+    </view>
+
+    <view class="fac-bar"></view>
+
+    <view class="card fac-card">
+      <view class="fac-head-row">
+        <text class="fac-h-t">服务/设施</text>
+        <text class="fac-h-a" bindtap="onAllFacilities">全部设施 ></text>
+      </view>
+      <block wx:for="{{facilitySections}}" wx:for-item="sec" wx:key="title">
+        <view class="fac-sec">
+          <text class="fac-sec-title">{{sec.title}}</text>
+          <view class="{{sec.grid ? 'fac-grid' : 'fac-col'}}">
+            <view
+              wx:for="{{sec.items}}"
+              wx:for-item="it"
+              wx:key="name"
+              class="fac-line {{sec.grid ? 'fac-gitem' : ''}}"
+            >
+              <text class="fac-mark {{it.ok ? 'yes' : 'no'}}">{{it.sym}}</text>
+              <text class="fac-name">{{it.name}}</text>
+            </view>
+          </view>
+        </view>
+      </block>
+    </view>
+
+    <view class="card landlord-card">
+      <view class="ld-head">
+        <text class="ld-title">房东介绍</text>
+        <text class="ld-link" bindtap="onLandlordHome">房东主页 ></text>
+      </view>
+      <view class="ld-profile">
+        <image class="ld-avatar" src="{{landlord.avatar}}" mode="aspectFill" />
+        <view class="ld-info">
+          <text class="ld-name">{{landlord.name}}</text>
+          <view class="ld-tags">
+            <text class="ld-tag">{{landlord.tag1}}</text>
+            <text class="ld-sep">|</text>
+            <text class="ld-tag">{{landlord.tag2}}</text>
+            <text class="ld-sep">|</text>
+            <text class="ld-tag">{{landlord.tag3}}</text>
+          </view>
+        </view>
+        <view class="ld-contact" bindtap="onContactHost">联系房东</view>
+      </view>
+      <view class="ld-stats">
+        <view class="ld-stat">
+          <text class="ld-st-label">好评率</text>
+          <text class="ld-st-val">{{landlord.goodRate}}</text>
+          <text class="ld-st-link" bindtap="onAllReviews">{{landlord.reviewHint}}</text>
+        </view>
+        <view class="ld-stat ld-stat-r">
+          <text class="ld-st-label">订单确认率</text>
+          <text class="ld-st-val">{{landlord.confirmRate}}</text>
+        </view>
+      </view>
+    </view>
+
+    <view class="card rules-card">
+      <view class="ru-head">
+        <text class="ru-title">预订须知</text>
+        <text class="ru-link" bindtap="onAllRules">全部须知 ></text>
+      </view>
+      <view class="ru-disclaimer">
+        <text class="ru-info-ico">i</text>
+        <text class="ru-dis-txt">{{rules.disclaimer}}</text>
+      </view>
+      <view class="ru-block">
+        <text class="ru-k">入离</text>
+        <text class="ru-v">{{rules.checkInOut}}</text>
+      </view>
+      <view class="ru-line"></view>
+      <view class="ru-block ru-block-multi">
+        <text class="ru-k">退订</text>
+        <view class="ru-vstack">
+          <text class="ru-green">{{rules.cancelFree}}</text>
+          <text class="ru-v-sub">{{rules.cancelNote}}</text>
+        </view>
+      </view>
+      <view class="ru-table">
+        <view class="ru-tr ru-tr-head">
+          <text class="ru-td">退订时间</text>
+          <text class="ru-td ru-td-r">退订费用</text>
+        </view>
+        <view class="ru-tr">
+          <view class="ru-td ru-td-wrap">
+            <text class="ru-stage">{{rules.tableRow1Tag}}</text>
+            <text class="ru-td-rest">{{rules.tableRow1Left}}</text>
+          </view>
+          <text class="ru-td ru-td-r">{{rules.tableRow1Right}}</text>
+        </view>
+        <view class="ru-tr ru-tr-last">
+          <text class="ru-td">{{rules.tableRow2Left}}</text>
+          <text class="ru-td ru-td-r">{{rules.tableRow2Right}}</text>
+        </view>
+      </view>
+    </view>
+
+    <view class="card req-card">
+      <text class="req-title">要求</text>
+      <view class="req-grid">
+        <view wx:for="{{reqItems}}" wx:key="label" class="req-cell">
+          <text class="req-ico {{item.ok ? 'req-yes' : 'req-no'}}">{{item.sym}}</text>
+          <text class="req-txt">{{item.label}}</text>
+        </view>
+      </view>
+    </view>
+
+    <view class="card fee-card">
+      <view class="fee-head">
+        <text class="fee-title">费用须知</text>
+        <text class="fee-link" bindtap="onAllFeeRules">全部须知 ></text>
+      </view>
+      <view class="fee-disclaimer">
+        <text class="fee-info-ico">i</text>
+        <text class="fee-dis-txt">{{fee.disclaimer}}</text>
+      </view>
+      <view class="fee-row">
+        <view class="fee-k-row">
+          <text class="fee-k">押金</text>
+          <text class="fee-i">i</text>
+        </view>
+        <text class="fee-v">{{fee.deposit}}</text>
+      </view>
+      <view class="fee-line"></view>
+      <view class="fee-row fee-row-last">
+        <text class="fee-k">加人</text>
+        <text class="fee-v">{{fee.extraPeople}}</text>
+      </view>
+    </view>
+  </view>
+
+  <view class="bottom-bar safe-btm">
+    <view class="bt-host" bindtap="onConsultTap">
+      <image class="bt-av" src="{{landlord.avatar}}" mode="aspectFill" />
+      <view class="bt-bubble">Hi~</view>
+      <text class="bt-consult">咨询房东</text>
+    </view>
+    <view class="bt-dates">
+      <picker
+        class="bt-pick"
+        mode="date"
+        value="{{checkInKey}}"
+        start="{{todayKey}}"
+        bindchange="onCheckInPick"
+      >
+        <text class="bt-d1">住 {{bottomIn}}</text>
+      </picker>
+      <picker
+        class="bt-pick"
+        mode="date"
+        value="{{checkOutKey}}"
+        start="{{checkOutKeyMin}}"
+        bindchange="onCheckOutPick"
+      >
+        <text class="bt-d2">离 {{bottomOut}}</text>
+      </picker>
+      <text class="bt-d-arr">▼</text>
+    </view>
+    <view class="bt-go" bindtap="onBookTap">
+      <text class="bt-go-t">立即预订 <text class="bt-yen">¥</text>{{price}}</text>
+    </view>
+  </view>
+</view>

@@ -1,0 +1,80 @@
+.page {
+  height: 100vh;
+  box-sizing: border-box;
+  background: linear-gradient(180deg, #87cce8 0%, #b8e4f5 28%, #e8f6fc 65%, #fafdff 100%);
+  padding-bottom: env(safe-area-inset-bottom);
+}
+
+.guofeng-frame {
+  border: 2rpx solid rgba(90, 170, 200, 0.72);
+  border-radius: 24rpx;
+  box-shadow: 0 8rpx 28rpx rgba(80, 140, 180, 0.2), 0 0 0 1rpx rgba(255, 255, 255, 0.55);
+  background: linear-gradient(165deg, #ffffff 0%, #f0f9fd 45%, #fafefe 100%);
+}
+
+.hub-h {
+  padding: 32rpx 28rpx 8rpx;
+  font-size: 40rpx;
+  font-weight: 700;
+  color: #1a4a5c;
+}
+
+.hub-sub {
+  padding: 0 28rpx 24rpx;
+  font-size: 26rpx;
+  color: #5a8aa0;
+  line-height: 1.45;
+}
+
+.hub-item {
+  display: flex;
+  align-items: center;
+  margin: 0 24rpx 20rpx;
+  padding: 16rpx;
+  gap: 20rpx;
+}
+
+.hub-img {
+  width: 140rpx;
+  height: 100rpx;
+  border-radius: 16rpx;
+  flex-shrink: 0;
+}
+
+.hub-text {
+  flex: 1;
+  min-width: 0;
+}
+
+.hub-t {
+  font-size: 30rpx;
+  font-weight: 600;
+  color: #1a4a5c;
+  display: block;
+}
+
+.hub-s {
+  font-size: 24rpx;
+  color: #5a8aa0;
+  margin-top: 8rpx;
+  display: block;
+  line-height: 1.4;
+}
+
+.hub-arr {
+  font-size: 36rpx;
+  color: #7ec8e8;
+  flex-shrink: 0;
+}
+
+.map-block {
+  margin-top: 8rpx;
+  padding: 0 24rpx 32rpx;
+}
+
+.map {
+  width: 100%;
+  display: block;
+  vertical-align: bottom;
+  border-radius: 24rpx;
+}

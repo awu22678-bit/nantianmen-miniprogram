@@ -1,0 +1,253 @@
+.page {
+  min-height: 100vh;
+  padding: 32rpx 28rpx;
+  padding-bottom: calc(40rpx + env(safe-area-inset-bottom));
+  background: linear-gradient(180deg, #87cce8 0%, #b8e4f5 28%, #e8f6fc 65%, #fafdff 100%);
+  box-sizing: border-box;
+}
+
+.head {
+  display: flex;
+  align-items: center;
+  padding: 8rpx 0 32rpx;
+}
+
+.head-info {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  min-width: 0;
+}
+
+.avatar {
+  width: 120rpx;
+  height: 120rpx;
+  border-radius: 50%;
+  background: #eee;
+  border: 2rpx solid rgba(160, 216, 239, 0.75);
+  box-sizing: border-box;
+  box-shadow: 0 6rpx 20rpx rgba(100, 160, 200, 0.18);
+}
+
+.head-mid {
+  flex: 1;
+  margin-left: 28rpx;
+  min-width: 0;
+}
+
+.name {
+  font-size: 34rpx;
+  font-weight: 700;
+  color: #1a4a5c;
+  display: block;
+}
+
+.phone-row {
+  margin-top: 12rpx;
+  display: flex;
+  align-items: center;
+}
+
+.ph-ico {
+  font-size: 24rpx;
+  margin-right: 8rpx;
+  opacity: 0.7;
+}
+
+.phone {
+  font-size: 26rpx;
+  color: #5a8aa0;
+}
+
+.edit {
+  flex-shrink: 0;
+  margin-left: 12rpx;
+  background: linear-gradient(135deg, #5ba3c6, #3d7a9a) !important;
+  color: #fff !important;
+  border-radius: 999rpx !important;
+  font-size: 24rpx !important;
+  padding: 0 28rpx !important;
+  line-height: 56rpx !important;
+  height: 56rpx !important;
+}
+
+.edit::after {
+  border: none;
+}
+
+.stats {
+  display: flex;
+  justify-content: space-around;
+  padding: 28rpx 0 36rpx;
+  border-bottom: 1rpx solid rgba(160, 216, 239, 0.45);
+}
+
+.stat {
+  text-align: center;
+  padding: 8rpx;
+  margin: -8rpx;
+}
+
+.n {
+  font-size: 38rpx;
+  font-weight: 700;
+  color: #143d52;
+  display: block;
+  line-height: 1.2;
+}
+
+.l {
+  font-size: 24rpx;
+  color: #5a8aa0;
+  margin-top: 10rpx;
+}
+
+.two-card {
+  display: flex;
+  gap: 20rpx;
+  margin: 32rpx 0 36rpx;
+}
+
+.mini {
+  flex: 1;
+  padding: 28rpx 24rpx;
+  position: relative;
+  overflow: hidden;
+  min-height: 148rpx;
+  border-radius: 20rpx;
+  background: linear-gradient(165deg, #ffffff 0%, #f0f9fd 50%, #fffef8 100%);
+  border: 2rpx solid rgba(160, 216, 239, 0.55);
+  box-sizing: border-box;
+  box-shadow: 0 8rpx 24rpx rgba(100, 160, 200, 0.14);
+}
+
+.mini-t {
+  font-size: 28rpx;
+  font-weight: 600;
+  color: #1a4a5c;
+  display: block;
+}
+
+.mini-s {
+  font-size: 22rpx;
+  color: #5a8aa0;
+  margin-top: 10rpx;
+  display: block;
+  line-height: 1.4;
+}
+
+.mini-t,
+.mini-s {
+  position: relative;
+  z-index: 1;
+}
+
+.mini-deco {
+  position: absolute;
+  right: 8rpx;
+  bottom: 6rpx;
+  width: 112rpx;
+  height: 112rpx;
+  opacity: 0.88;
+  z-index: 0;
+  pointer-events: none;
+}
+
+.mini-deco-tilt {
+  transform: rotate(-8deg);
+}
+
+.sec-t {
+  font-size: 30rpx;
+  font-weight: 700;
+  color: #1a4a5c;
+  margin: 8rpx 4rpx 20rpx;
+  display: block;
+}
+
+.panel {
+  background: linear-gradient(165deg, #ffffff 0%, #f5fcff 100%);
+  border-radius: 20rpx;
+  border: 2rpx solid rgba(160, 216, 239, 0.5);
+  box-shadow: 0 12rpx 32rpx rgba(100, 160, 200, 0.16), 0 0 1rpx rgba(160, 216, 239, 0.35);
+  margin-bottom: 36rpx;
+}
+
+.order-panel {
+  padding: 36rpx 16rpx 40rpx;
+}
+
+.order-row {
+  display: flex;
+  justify-content: space-between;
+}
+
+.o-item {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  position: relative;
+}
+
+.o-badge {
+  position: absolute;
+  top: -4rpx;
+  right: 16rpx;
+  min-width: 32rpx;
+  padding: 0 8rpx;
+  height: 32rpx;
+  line-height: 32rpx;
+  text-align: center;
+  font-size: 20rpx;
+  color: #fff;
+  background: #e54d42;
+  border-radius: 999rpx;
+}
+
+.o-ico {
+  font-size: 44rpx;
+  color: #3d7a9a;
+  line-height: 1.1;
+  font-weight: 600;
+}
+
+.o-l {
+  margin-top: 14rpx;
+  font-size: 24rpx;
+  color: #2d6a85;
+}
+
+.svc-panel {
+  padding: 28rpx 8rpx 16rpx;
+}
+
+.svc-grid {
+  display: flex;
+  flex-wrap: wrap;
+}
+
+.svc-item {
+  width: 25%;
+  padding: 26rpx 6rpx;
+  box-sizing: border-box;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.svc-ico {
+  width: 52rpx;
+  height: 52rpx;
+  margin-bottom: 12rpx;
+}
+
+.svc-item text {
+  font-size: 24rpx;
+  color: #2d6a85;
+}
+
+.safe {
+  height: 8rpx;
+}

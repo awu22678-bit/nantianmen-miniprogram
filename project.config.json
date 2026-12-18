@@ -1,0 +1,32 @@
+{
+    "description": "南天门公园",
+    "packOptions": {
+        "ignore": [
+            { "type": "folder", "value": "docs" },
+            { "type": "folder", "value": "scripts" },
+            { "type": "folder", "value": "data" },
+            { "type": "file", "value": "README.md" }
+        ],
+        "include": []
+    },
+    "setting": {
+        "urlCheck": true,
+        "es6": true,
+        "minified": true,
+        "babelSetting": {
+            "ignore": [],
+            "disablePlugins": [],
+            "outputPath": ""
+        }
+    },
+    "compileType": "miniprogram",
+    "cloudfunctionRoot": "cloudfunctions/",
+    "appid": "touristappid",
+    "projectname": "nantianmen",
+    "libVersion": "3.13.2",
+    "condition": {},
+    "editorSetting": {
+        "tabIndent": "insertSpaces",
+        "tabSize": 4
+    }
+}

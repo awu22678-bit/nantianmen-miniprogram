@@ -1,0 +1,30 @@
+<view class="page" wx:if="{{item}}">
+  <view class="goods">
+    <image class="g-img" src="{{item.img}}" mode="aspectFill" />
+    <text class="g-t">{{item.title}}</text>
+  </view>
+  <view class="blk">
+    <text class="lbl">满意度</text>
+    <view class="stars">
+      <text
+        class="star {{stars >= n ? 'on' : ''}}"
+        wx:for="{{starArr}}"
+        wx:for-item="n"
+        wx:key="*this"
+        data-n="{{n}}"
+        bindtap="onStar"
+      >★</text>
+    </view>
+  </view>
+  <view class="blk">
+    <text class="lbl">评价内容</text>
+    <textarea
+      class="area"
+      placeholder="说说商品与服务感受，帮助其他游客参考"
+      maxlength="500"
+      value="{{text}}"
+      bindinput="onInput"
+    />
+  </view>
+  <button class="submit" bindtap="onSubmit">提交评价</button>
+</view>

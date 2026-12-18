@@ -1,0 +1,140 @@
+.page {
+  height: 100vh;
+  box-sizing: border-box;
+  background: linear-gradient(180deg, #87cce8 0%, #e8f6fc 35%, #fafdff 100%);
+}
+
+.poster-box {
+  position: relative;
+  width: 100%;
+}
+
+.poster {
+  width: 100%;
+  display: block;
+}
+
+.hotspot {
+  position: absolute;
+  z-index: 2;
+  box-sizing: border-box;
+}
+
+.poster-hint {
+  display: block;
+  margin-top: 24rpx;
+  padding-top: 20rpx;
+  border-top: 1rpx solid rgba(100, 180, 210, 0.35);
+  font-size: 26rpx;
+  color: #5a7a88;
+  text-align: center;
+  line-height: 1.5;
+}
+
+.card {
+  margin: 24rpx;
+  padding: 28rpx 24rpx 32rpx;
+}
+
+.card-below-poster {
+  margin-top: 20rpx;
+}
+
+.sec-h {
+  display: block;
+  font-size: 30rpx;
+  font-weight: 600;
+  color: #1a4a5c;
+  margin-bottom: 16rpx;
+}
+
+.sec-p {
+  display: block;
+  font-size: 28rpx;
+  color: #2d5a72;
+  line-height: 1.65;
+  margin-bottom: 20rpx;
+}
+
+.explain-body {
+  display: block;
+  font-size: 28rpx;
+  color: #2d5a72;
+  line-height: 1.65;
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+
+.explain-body--clamp {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+}
+
+.explain-toggle {
+  margin-top: 16rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8rpx;
+  padding: 12rpx 8rpx;
+}
+
+.explain-toggle-text {
+  font-size: 26rpx;
+  color: #4a9ebe;
+}
+
+.explain-toggle-arr {
+  font-size: 22rpx;
+  color: #4a9ebe;
+}
+
+.tips {
+  margin-top: 8rpx;
+  padding-top: 20rpx;
+  border-top: 1rpx solid rgba(100, 180, 210, 0.35);
+}
+
+.tips-h {
+  display: block;
+  font-size: 28rpx;
+  font-weight: 600;
+  color: #1a4a5c;
+  margin-bottom: 12rpx;
+}
+
+.tip-line {
+  display: block;
+  font-size: 26rpx;
+  color: #4a6a78;
+  line-height: 1.55;
+  margin-bottom: 10rpx;
+  padding-left: 8rpx;
+}
+
+.bottom-pad {
+  height: calc(24rpx + env(safe-area-inset-bottom));
+}
+
+.guofeng-frame {
+  border: 2rpx solid rgba(90, 170, 200, 0.72);
+  border-radius: 24rpx;
+  box-shadow: 0 8rpx 28rpx rgba(80, 140, 180, 0.2), 0 0 0 1rpx rgba(255, 255, 255, 0.55);
+  background: linear-gradient(165deg, #ffffff 0%, #f0f9fd 45%, #fafefe 100%);
+  position: relative;
+}
+
+.guofeng-frame::before {
+  content: "";
+  position: absolute;
+  left: 12rpx;
+  right: 12rpx;
+  top: 8rpx;
+  bottom: 8rpx;
+  border: 1rpx solid rgba(120, 190, 220, 0.42);
+  border-radius: 18rpx;
+  pointer-events: none;
+}

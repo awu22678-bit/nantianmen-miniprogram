@@ -1,0 +1,36 @@
+<view class="page" wx:if="{{mode === 'hub'}}">
+  <view class="hub-h">游玩攻略</view>
+  <view class="hub-sub">点击下方条目查看路线、设施与注意事项</view>
+  <view
+    class="hub-item guofeng-frame"
+    wx:for="{{hubItems}}"
+    wx:key="slug"
+    bindtap="onOpenHubItem"
+    data-slug="{{item.slug}}"
+  >
+    <image class="hub-img" src="{{item.img}}" mode="aspectFill" />
+    <view class="hub-text">
+      <text class="hub-t">{{item.title}}</text>
+      <text class="hub-s">{{item.summary}}</text>
+    </view>
+    <text class="hub-arr">›</text>
+  </view>
+</view>
+
+<view class="page" wx:if="{{mode === 'detail'}}">
+  <image class="hero" src="{{cover}}" mode="aspectFill" />
+  <view class="body">
+    <view class="card guofeng-frame">
+      <text class="title">{{title}}</text>
+      <view wx:if="{{date}}" class="date-pill">{{date}}</view>
+      <block wx:for="{{sections}}" wx:for-index="si" wx:key="si">
+        <text class="sec-h">{{item.h}}</text>
+        <text wx:for="{{item.lines}}" wx:for-item="ln" wx:key="*this" class="sec-p">{{ln}}</text>
+      </block>
+      <view wx:if="{{tips.length}}" class="tips">
+        <text class="tips-h">温馨提示</text>
+        <text wx:for="{{tips}}" wx:for-item="tip" wx:key="*this" class="tip-line">{{tip}}</text>
+      </view>
+    </view>
+  </view>
+</view>

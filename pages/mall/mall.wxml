@@ -1,0 +1,85 @@
+<view class="page">
+  <view class="banner-card guofeng-soft" bindtap="onBannerTap">
+    <image class="banner-bg" src="{{bannerBg}}" mode="aspectFill" />
+    <view class="banner-shade"></view>
+    <view class="banner-main">
+      <view class="banner-copy">
+        <text class="banner-t1">南天门</text>
+        <text class="banner-t2">文创 · 农产</text>
+      </view>
+      <view class="banner-go" catchtap="onBannerCta">喜茶馆 →</view>
+    </view>
+  </view>
+
+  <view class="nav-board guofeng-soft">
+    <view class="nav-item" wx:for="{{navs}}" wx:key="name" data-i="{{index}}" bindtap="onNavTap">
+      <view class="nav-ico">
+        <image class="nav-img" src="{{item.img}}" mode="aspectFill" />
+      </view>
+      <text class="nav-t">{{item.name}}</text>
+    </view>
+  </view>
+
+  <view id="mall-wc" class="mall-anchor">
+    <view class="section-head">
+      <text class="hot-title">甄选文创</text>
+      <text class="hot-more">查看全部 ></text>
+    </view>
+    <view class="grid">
+      <view
+        class="p-card guofeng-soft"
+        wx:for="{{productsCultural}}"
+        wx:key="id"
+        data-id="{{item.id}}"
+        bindtap="onProductTap"
+      >
+        <swiper
+          wx:if="{{item.imgs.length > 1}}"
+          class="p-swiper"
+          indicator-dots="{{true}}"
+          circular="{{false}}"
+        >
+          <swiper-item wx:for="{{item.imgs}}" wx:for-item="pic" wx:key="*this">
+            <image class="p-img p-img-wc" src="{{pic}}" mode="aspectFit" />
+          </swiper-item>
+        </swiper>
+        <image wx:else class="p-img p-img-wc" src="{{item.img}}" mode="aspectFit" />
+        <view class="p-body">
+          <text class="p-title">{{item.title}}</text>
+          <view class="p-row">
+            <text class="p-price">¥ {{item.price}}</text>
+            <view class="p-add" catchtap="onAddTap" data-id="{{item.id}}">+</view>
+          </view>
+          <text class="p-sold">已售{{item.sold}}件</text>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <view id="mall-farm" class="mall-anchor">
+    <view class="section-head section-gap">
+      <text class="hot-title">甄选农产品</text>
+      <text class="hot-more">查看全部 ></text>
+    </view>
+    <view class="grid">
+      <view
+        class="p-card guofeng-soft"
+        wx:for="{{productsFarm}}"
+        wx:key="id"
+        data-id="{{item.id}}"
+        bindtap="onProductTap"
+      >
+        <image class="p-img" src="{{item.img}}" mode="aspectFill" />
+        <view class="p-body">
+          <text class="p-title">{{item.title}}</text>
+          <view class="p-row">
+            <text class="p-price">¥ {{item.price}}</text>
+            <view class="p-add" catchtap="onAddTap" data-id="{{item.id}}">+</view>
+          </view>
+          <text class="p-sold">已售{{item.sold}}件</text>
+        </view>
+      </view>
+    </view>
+  </view>
+  <view class="safe-bottom"></view>
+</view>

@@ -1,0 +1,64 @@
+<view class="page">
+  <view class="top-row">
+    <view class="ip-col">
+      <view class="ip-figure-wrap">
+        <image class="ip-figure" src="{{ipFigure}}" mode="aspectFit" />
+      </view>
+    </view>
+    <view class="card faq-card guofeng-soft">
+      <view class="faq-head">
+        <text class="faq-title">常见问题</text>
+        <text class="faq-refresh" bindtap="onRefreshFaq">换一换</text>
+      </view>
+      <view class="faq-item" wx:for="{{faqs}}" wx:key="*this" data-text="{{item}}" bindtap="onFaqTap">
+        <text class="faq-q">{{item}}</text>
+        <text class="faq-arrow">></text>
+      </view>
+    </view>
+  </view>
+
+  <scroll-view class="chat" scroll-y scroll-into-view="{{scrollId}}">
+    <block wx:for="{{messages}}" wx:key="index">
+      <view id="m{{index}}" class="bubble-row {{item.role}}">
+        <text class="bubble {{item.loading ? 'bubble-pending' : ''}}">{{item.text}}</text>
+      </view>
+    </block>
+    <view class="chat-placeholder" wx:if="{{messages.length === 0}}"></view>
+    <view id="anchor-bottom"></view>
+  </scroll-view>
+
+  <view class="dock">
+    <scroll-view class="chips" scroll-x>
+      <view class="chip" wx:for="{{chips}}" wx:key="*this" data-text="{{item}}" bindtap="onFaqTap">{{item}}</view>
+    </scroll-view>
+    <view class="input-bar guofeng-soft">
+      <view class="ico ico-tap" bindtap="onToggleInputMode">
+        <text wx:if="{{inputMode === 'text'}}">🎙</text>
+        <text wx:else>⌨</text>
+      </view>
+      <block wx:if="{{inputMode === 'text'}}">
+        <input
+          class="text-in"
+          type="text"
+          value="{{inputText}}"
+          placeholder="请输入问题，点键盘发送"
+          confirm-type="send"
+          bindinput="onInput"
+          bindconfirm="onSendText"
+        />
+        <view class="send-btn" bindtap="onSendText">发送</view>
+      </block>
+      <view
+        wx:else
+        class="speak {{recoActive ? 'speak-active' : ''}}"
+        catchtouchstart="onSpeakTouchStart"
+        catchtouchend="onSpeakTouchEnd"
+        catchtouchcancel="onSpeakTouchEnd"
+      >
+        <text class="mic">🎤</text>
+        <text>{{recoActive ? '松手发送' : '按住后请说话'}}</text>
+      </view>
+      <text class="ico">⋯</text>
+    </view>
+  </view>
+</view>

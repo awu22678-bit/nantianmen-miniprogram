@@ -1,0 +1,64 @@
+.page {
+  min-height: 100vh;
+  padding: 24rpx;
+  box-sizing: border-box;
+  background: linear-gradient(180deg, #87cce8 0%, #e8f6fc 40%, #fafdff 100%);
+}
+
+.card {
+  padding: 32rpx 28rpx 40rpx;
+}
+
+.title {
+  display: block;
+  font-size: 34rpx;
+  font-weight: 600;
+  color: #1a4a5c;
+  margin-bottom: 28rpx;
+}
+
+.sec-h {
+  display: block;
+  font-size: 26rpx;
+  font-weight: 600;
+  color: #3d7a92;
+  margin-bottom: 12rpx;
+}
+
+.tips-h2 {
+  margin-top: 28rpx;
+}
+
+.sec-p {
+  display: block;
+  font-size: 28rpx;
+  color: #2d5a72;
+  line-height: 1.65;
+}
+
+.tip {
+  display: block;
+  font-size: 28rpx;
+  color: #4a6a78;
+  line-height: 1.6;
+}
+
+.guofeng-frame {
+  border: 2rpx solid rgba(90, 170, 200, 0.72);
+  border-radius: 24rpx;
+  box-shadow: 0 8rpx 28rpx rgba(80, 140, 180, 0.2), 0 0 0 1rpx rgba(255, 255, 255, 0.55);
+  background: linear-gradient(165deg, #ffffff 0%, #f0f9fd 45%, #fafefe 100%);
+  position: relative;
+}
+
+.guofeng-frame::before {
+  content: "";
+  position: absolute;
+  left: 12rpx;
+  right: 12rpx;
+  top: 8rpx;
+  bottom: 8rpx;
+  border: 1rpx solid rgba(120, 190, 220, 0.42);
+  border-radius: 18rpx;
+  pointer-events: none;
+}

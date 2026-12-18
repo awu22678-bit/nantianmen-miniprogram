@@ -1,0 +1,57 @@
+<view class="page">
+  <view class="head">
+    <image class="head-bg" src="{{headBg}}" mode="aspectFill" />
+    <view class="head-cap">
+      <text class="head-t">南天门 · 游园篮</text>
+      <text class="head-s">轻量云纹点缀 · 结算为演示</text>
+    </view>
+  </view>
+
+  <view wx:if="{{lines.length}}" class="list">
+    <view class="line" wx:for="{{lines}}" wx:key="id">
+      <image class="thumb" src="{{item.img}}" mode="aspectFill" data-id="{{item.id}}" bindtap="onProduct" />
+      <view class="mid">
+        <text class="title">{{item.title}}</text>
+        <text class="price">¥ {{item.price}}</text>
+        <view class="row2">
+          <view class="step">
+            <text class="step-b" data-id="{{item.id}}" bindtap="onMinus">−</text>
+            <text class="step-n">{{item.qty}}</text>
+            <text class="step-b" data-id="{{item.id}}" bindtap="onPlus">+</text>
+          </view>
+          <text class="del" data-id="{{item.id}}" bindtap="onRemove">删除</text>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <view wx:else class="empty">
+    <text class="empty-t">购物车空空如也</text>
+    <button class="empty-go" bindtap="goMall">去商城逛逛</button>
+  </view>
+
+  <view wx:if="{{lines.length}}" class="foot-wrap">
+    <view class="fee-box">
+      <view class="fee-row">
+        <text>商品小计</text>
+        <text>¥ {{goodsStr}}</text>
+      </view>
+      <view class="fee-row">
+        <text>运费</text>
+        <text wx:if="{{shippingStr !== '0.00'}}">¥ {{shippingStr}}</text>
+        <text wx:else class="fee-ok">{{shipNote}}</text>
+      </view>
+      <view class="fee-row" wx:if="{{discountStr}}">
+        <text>{{discountLabel}}</text>
+        <text class="fee-off">-¥ {{discountStr}}</text>
+      </view>
+      <view class="fee-total">
+        <text>实付</text>
+        <text class="fee-pay">¥ {{totalStr}}</text>
+      </view>
+    </view>
+    <view class="foot">
+      <button class="pay" bindtap="onCheckout">结算 ¥{{totalStr}}</button>
+    </view>
+  </view>
+</view>

@@ -1,0 +1,81 @@
+<view class="page">
+  <view class="head">
+    <view class="head-info" bindtap="onNavigate" data-key="profile">
+      <image class="avatar" src="{{avatarUrl}}" mode="aspectFill" />
+      <view class="head-mid">
+        <text class="name">我是用户昵称</text>
+        <view class="phone-row">
+          <text class="ph-ico">📱</text>
+          <text class="phone">158****6846</text>
+        </view>
+      </view>
+    </view>
+    <button class="edit" size="mini" bindtap="onNavigate" data-key="profile">设置资料</button>
+  </view>
+
+  <view class="stats">
+    <view class="stat" bindtap="onNavigate" data-key="stat-following">
+      <text class="n">12</text>
+      <text class="l">我的关注</text>
+    </view>
+    <view class="stat" bindtap="onNavigate" data-key="stat-followers">
+      <text class="n">5</text>
+      <text class="l">我的粉丝</text>
+    </view>
+    <view class="stat" bindtap="onNavigate" data-key="stat-likes">
+      <text class="n">1.5w</text>
+      <text class="l">获赞与收藏</text>
+    </view>
+  </view>
+
+  <view class="two-card">
+    <view class="mini" bindtap="onNavigate" data-key="card-coupon">
+      <image class="mini-deco mini-deco-tilt" src="/assets/icons/mini-coupon.svg" mode="aspectFit" />
+      <text class="mini-t">我的卡券</text>
+      <text class="mini-s">兑换券/换购券</text>
+    </view>
+    <view class="mini" bindtap="onNavigate" data-key="card-favorite">
+      <image class="mini-deco" src="/assets/icons/mini-favorite.svg" mode="aspectFit" />
+      <text class="mini-t">我的收藏</text>
+      <text class="mini-s">景点攻略/笔记故事</text>
+    </view>
+  </view>
+
+  <text class="sec-t">我的订单</text>
+  <view class="panel order-panel">
+    <view class="order-row">
+      <view class="o-item" bindtap="onNavigate" data-key="order-all">
+        <text class="o-ico">◫</text>
+        <text class="o-l">全部订单</text>
+      </view>
+      <view class="o-item" bindtap="onNavigate" data-key="order-ticket">
+        <text class="o-ico">⏲</text>
+        <text class="o-l">门票预约</text>
+      </view>
+      <view class="o-item" bindtap="onNavigate" data-key="order-refund">
+        <text class="o-ico">✏</text>
+        <text class="o-l">退款售后</text>
+      </view>
+      <view class="o-item" bindtap="onNavigate" data-key="order-review">
+        <text class="o-ico">☑</text>
+        <text class="o-l">待评价</text>
+        <text class="o-badge" wx:if="{{pendingCount > 0}}">{{pendingCount}}</text>
+      </view>
+    </view>
+  </view>
+
+  <text class="sec-t">我的服务</text>
+  <view class="panel svc-panel">
+    <view class="svc-grid">
+      <view class="svc-item" bindtap="onNavigate" data-key="svc-account"><image class="svc-ico" src="../../assets/icons/svc-account.svg" mode="aspectFit" /><text>账号设置</text></view>
+      <view class="svc-item" bindtap="onNavigate" data-key="svc-create"><image class="svc-ico" src="../../assets/icons/svc-create.svg" mode="aspectFit" /><text>我的创作</text></view>
+      <view class="svc-item" bindtap="onNavigate" data-key="svc-activity"><image class="svc-ico" src="../../assets/icons/svc-activity.svg" mode="aspectFit" /><text>活动参与</text></view>
+      <view class="svc-item" bindtap="onNavigate" data-key="svc-trip"><image class="svc-ico" src="../../assets/icons/svc-trip.svg" mode="aspectFit" /><text>我的行程</text></view>
+      <view class="svc-item" bindtap="onNavigate" data-key="svc-msg"><image class="svc-ico" src="../../assets/icons/svc-msg.svg" mode="aspectFit" /><text>我的消息</text></view>
+      <view class="svc-item" bindtap="onNavigate" data-key="svc-suggest"><image class="svc-ico" src="../../assets/icons/svc-suggest.svg" mode="aspectFit" /><text>问题建议</text></view>
+      <view class="svc-item" bindtap="onNavigate" data-key="svc-complaint"><image class="svc-ico" src="../../assets/icons/svc-complaint.svg" mode="aspectFit" /><text>投诉反馈</text></view>
+      <view class="svc-item" bindtap="onNavigate" data-key="svc-share"><image class="svc-ico" src="../../assets/icons/svc-share.svg" mode="aspectFit" /><text>分享好友</text></view>
+    </view>
+  </view>
+  <view class="safe"></view>
+</view>

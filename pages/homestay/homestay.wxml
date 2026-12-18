@@ -1,0 +1,226 @@
+<view class="page">
+  <view class="top-card">
+    <view class="search-line">
+      <view class="city-pill" bindtap="onCityTap">
+        <text class="city-t">{{city}}</text>
+        <text class="city-arr">▼</text>
+      </view>
+      <view class="search-wrap">
+        <input
+          class="search-inp"
+          type="text"
+          value="{{searchQuery}}"
+          placeholder="{{searchPh}}"
+          placeholder-class="search-phc"
+          confirm-type="search"
+          bindinput="onSearchInput"
+          bindconfirm="onSearchConfirm"
+        />
+      </view>
+    </view>
+    <view class="date-line" bindtap="onDateRowTap">
+      <text class="dl-t">住 {{checkInShort}}</text>
+      <text class="dl-sep">|</text>
+      <text class="dl-t">离 {{checkOutShort}}</text>
+      <text class="dl-n">共{{nights}}晚</text>
+    </view>
+  </view>
+
+  <view class="filter-bar">
+    <view class="f-row1">
+      <view
+        class="f-item {{filterOpen === 'sort' ? 'f-on' : ''}}"
+        data-kind="sort"
+        bindtap="onFilterBarTap"
+      >
+        <text class="f-txt ell">{{sortLabel}}</text>
+        <text class="chev {{filterOpen === 'sort' ? 'chev-on' : ''}}">{{filterOpen === 'sort' ? caretUp : caretDown}}</text>
+      </view>
+      <text class="f-count">{{listingCount}}套房源</text>
+      <view
+        class="f-item {{filterOpen === 'location' ? 'f-on' : ''}}"
+        data-kind="location"
+        bindtap="onFilterBarTap"
+      >
+        <text class="f-txt">{{locationLabel}}</text>
+        <text class="chev {{filterOpen === 'location' ? 'chev-on' : ''}}">{{filterOpen === 'location' ? caretUp : caretDown}}</text>
+      </view>
+      <view
+        class="f-item {{filterOpen === 'guest' ? 'f-on' : ''}}"
+        data-kind="guest"
+        bindtap="onFilterBarTap"
+      >
+        <text class="f-txt ell">{{guestLabel}}</text>
+        <text class="chev {{filterOpen === 'guest' ? 'chev-on' : ''}}">{{filterOpen === 'guest' ? caretUp : caretDown}}</text>
+      </view>
+      <view
+        class="f-item {{filterOpen === 'price' ? 'f-on' : ''}}"
+        data-kind="price"
+        bindtap="onFilterBarTap"
+      >
+        <text class="f-txt ell">{{priceLabel}}</text>
+        <text class="chev {{filterOpen === 'price' ? 'chev-on' : ''}}">{{filterOpen === 'price' ? caretUp : caretDown}}</text>
+      </view>
+      <view
+        class="f-item f-last {{filterOpen === 'filter' ? 'f-on' : ''}}"
+        data-kind="filter"
+        bindtap="onFilterBarTap"
+      >
+        <text class="f-txt">筛选</text>
+        <text class="chev {{filterOpen === 'filter' ? 'chev-on' : ''}}">{{filterOpen === 'filter' ? caretUp : caretDown}}</text>
+      </view>
+    </view>
+    <view wx:if="{{filterOpen}}" class="f-drop-line"></view>
+    <view wx:if="{{filterOpen}}" class="drop-list">
+      <view
+        wx:for="{{dropItems}}"
+        wx:key="l"
+        class="drop-row {{item.on ? 'drop-on' : ''}}"
+        data-l="{{item.l}}"
+        bindtap="onDropPick"
+      >
+        <text class="drop-t">{{item.l}}</text>
+      </view>
+    </view>
+    <scroll-view class="chip-scroll" scroll-x show-scrollbar="{{false}}">
+      <view class="chip-inner">
+        <view
+          class="chip {{item.picked ? 'picked' : ''}}"
+          wx:for="{{chipTags}}"
+          wx:key="id"
+          data-id="{{item.id}}"
+          bindtap="onChipTap"
+        >
+          <text wx:if="{{item.sym}}" class="chip-ico">{{item.sym}}</text>
+          <text class="chip-t">{{item.text}}</text>
+          <text wx:if="{{item.arrow}}" class="chip-arr">▼</text>
+        </view>
+      </view>
+    </scroll-view>
+  </view>
+
+  <view wx:if="{{filterOpen}}" class="filter-mask" catchtap="closeFilter" catchtouchmove="noop"></view>
+
+  <view class="promo" bindtap="onPromoTap">
+    <view class="promo-left">
+      <text class="gift">{{giftChar}}</text>
+      <view class="coupon-box">
+        <text>连住专享券</text>
+      </view>
+    </view>
+    <text class="promo-right">已领取 ></text>
+  </view>
+
+  <view class="list">
+    <view
+      class="card"
+      wx:for="{{listings}}"
+      wx:key="id"
+      data-id="{{item.id}}"
+      bindtap="onListingTap"
+    >
+      <view class="card-img-wrap">
+        <image class="card-img" src="{{item.cover}}" mode="aspectFill" />
+        <view class="ov-tl rib-{{item.badgeStyle}}">{{item.badgeText}}</view>
+        <view class="ov-tr">
+          <view class="heart-btn" catchtap="onHeartTap" data-id="{{item.id}}">{{heartChar}}</view>
+        </view>
+        <view class="ov-btm">
+          <view class="rate-pill">
+            <view class="rate-line">
+              <text class="star">★</text>
+              <text class="rate-num">{{item.rating}}</text>
+              <text class="rate-txt">{{item.ratingTxt}}</text>
+              <text class="dot">·</text>
+              <text class="rc">{{item.reviewCount}}条</text>
+            </view>
+            <text class="q">"{{item.quote}}"</text>
+          </view>
+          <text class="img-count">{{item.imgTotal}}+张图片</text>
+        </view>
+      </view>
+      <view class="card-body">
+        <text class="card-title">{{item.title}}</text>
+        <view class="tag-row">
+          <view wx:for="{{item.tags}}" wx:key="text" class="tag {{item.type}}">
+            <text wx:if="{{item.sym}}" class="thumb">{{item.sym}}</text>
+            <text>{{item.text}}</text>
+          </view>
+        </view>
+        <text class="card-spec">{{item.spec}}</text>
+        <view class="loc-row">
+          <text class="pin">{{pinChar}}</text>
+          <text class="loc-t">{{item.loc}}</text>
+        </view>
+        <view class="price-row">
+          <text class="yen">¥</text>
+          <text class="price">{{item.price}}</text>
+          <view class="save-badge">
+            <text>已省¥{{item.save}} | 出行特惠 ></text>
+          </view>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <view wx:if="{{showCalendar}}" class="cal-mask" catchtouchmove="noop">
+    <view class="cal-panel">
+      <view class="cal-topbar">
+        <text class="cal-back" bindtap="closeCalendar">返回</text>
+        <text class="cal-title">选择日期</text>
+        <text class="cal-placeholder"></text>
+      </view>
+      <view class="cal-summary">
+        <view class="cal-sum-col">
+          <text class="cal-sum-label">入住日期</text>
+          <text class="cal-sum-big">{{checkInHeadline}}</text>
+        </view>
+        <view class="cal-sum-mid">
+          <text class="cal-nights">共{{nights}}晚</text>
+        </view>
+        <view class="cal-sum-col ar">
+          <text class="cal-sum-label">离店日期</text>
+          <text class="cal-sum-big">{{checkOutHeadline}}</text>
+        </view>
+      </view>
+      <view class="cal-week-h">
+        <text wx:for="{{['日','一','二','三','四','五','六']}}" wx:key="*this" class="cal-wh">{{item}}</text>
+      </view>
+      <scroll-view class="cal-scroll" scroll-y show-scrollbar="{{false}}">
+        <block wx:for="{{calendarMonths}}" wx:for-item="mo" wx:key="title">
+          <view class="cal-month-t">{{mo.title}}</view>
+          <view class="cal-week" wx:for="{{mo.weeks}}" wx:for-item="wk" wx:for-index="wi" wx:key="wi">
+            <view
+              wx:for="{{wk}}"
+              wx:for-item="day"
+              wx:for-index="di"
+              wx:key="di"
+              class="cal-cell-wrap"
+            >
+              <view
+                wx:if="{{day}}"
+                class="cal-cell {{day.disabled ? 'dis' : ''}} {{day.isWeekend && !day.isCheckIn && !day.isCheckOut && !day.inRange ? 'wk' : ''}} {{day.inRange ? 'range' : ''}} {{day.isCheckIn ? 'ci' : ''}} {{day.isCheckOut ? 'co' : ''}}"
+                data-key="{{day.key}}"
+                bindtap="onCalendarDayTap"
+              >
+                <block wx:if="{{day.isCheckIn}}">
+                  <text class="c-tag">入住</text>
+                  <text class="c-num">{{day.isToday ? '今天' : day.d}}</text>
+                </block>
+                <block wx:elif="{{day.isCheckOut}}">
+                  <text class="c-tag">离开</text>
+                  <text class="c-num">{{day.d}}</text>
+                  <text class="c-sub">共{{nights}}晚</text>
+                </block>
+                <block wx:else>
+                  <text class="c-plain {{day.disabled ? 'strike' : ''}}">{{day.d}}</text>
+                </block>
+              </view>
+            </view>
+          </view>
+        </block>
+      </scroll-view>
+      <view class="cal-done" bindtap="closeCalendar">完成</view>
+    </view>
+  </view>
+</view>

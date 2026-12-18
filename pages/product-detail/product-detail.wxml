@@ -1,0 +1,31 @@
+<view class="page" wx:if="{{product}}">
+  <block wx:for="{{product.imgs}}" wx:key="*this">
+    <view class="img-wrap guofeng-frame">
+      <image class="main-img" src="{{item}}" mode="widthFix" />
+    </view>
+  </block>
+  <view class="info guofeng-frame">
+    <text class="title">{{product.title}}</text>
+    <text class="price">¥ {{product.price}}</text>
+    <view class="stats">
+      <text class="stat-i">已售 {{product.sold}}</text>
+      <text class="stat-i">好评率 {{product.goodRate}}%</text>
+      <text class="stat-i">{{product.reviewCount}} 条评价</text>
+    </view>
+    <text class="desc">{{product.desc}}</text>
+  </view>
+  <view class="block guofeng-frame" wx:if="{{product.reviews.length}}">
+    <text class="block-t">用户评价</text>
+    <view class="rev" wx:for="{{product.reviews}}" wx:key="text">
+      <view class="rev-h">
+        <text class="rev-u">{{item.user}}</text>
+        <text class="rev-s">{{item.starsText}}</text>
+      </view>
+      <text class="rev-c">{{item.text}}</text>
+    </view>
+  </view>
+  <view class="bar">
+    <button class="btn-cart" bindtap="onAddCart">加入购物车</button>
+    <button class="btn-buy" bindtap="onBuy">立即购买</button>
+  </view>
+</view>

@@ -1,0 +1,143 @@
+.page {
+  min-height: 100vh;
+  padding-bottom: calc(32rpx + env(safe-area-inset-bottom));
+  background: linear-gradient(180deg, #87cce8 0%, #b8e4f5 28%, #e8f6fc 65%, #fafdff 100%);
+  box-sizing: border-box;
+}
+
+.guofeng-frame {
+  border: 2rpx solid rgba(90, 170, 200, 0.72);
+  border-radius: 24rpx;
+  box-shadow: 0 8rpx 28rpx rgba(80, 140, 180, 0.2), 0 0 0 1rpx rgba(255, 255, 255, 0.55);
+  background: linear-gradient(165deg, #ffffff 0%, #f0f9fd 45%, #fafefe 100%);
+}
+
+.hub-h {
+  padding: 32rpx 28rpx 8rpx;
+  font-size: 40rpx;
+  font-weight: 700;
+  color: #1a4a5c;
+}
+
+.hub-sub {
+  padding: 0 28rpx 24rpx;
+  font-size: 26rpx;
+  color: #5a8aa0;
+  line-height: 1.45;
+}
+
+.hub-item {
+  display: flex;
+  align-items: center;
+  margin: 0 24rpx 20rpx;
+  padding: 16rpx;
+  gap: 20rpx;
+}
+
+.hub-img {
+  width: 140rpx;
+  height: 100rpx;
+  border-radius: 16rpx;
+  flex-shrink: 0;
+}
+
+.hub-text {
+  flex: 1;
+  min-width: 0;
+}
+
+.hub-t {
+  font-size: 30rpx;
+  font-weight: 600;
+  color: #1a4a5c;
+  display: block;
+}
+
+.hub-s {
+  font-size: 24rpx;
+  color: #5a8aa0;
+  margin-top: 8rpx;
+  display: block;
+  line-height: 1.4;
+}
+
+.hub-arr {
+  font-size: 36rpx;
+  color: #7ec8e8;
+  flex-shrink: 0;
+}
+
+.hero {
+  width: 100%;
+  height: 380rpx;
+  display: block;
+}
+
+.body {
+  padding: 24rpx;
+  margin-top: -32rpx;
+  position: relative;
+  z-index: 1;
+}
+
+.card {
+  padding: 32rpx 28rpx 40rpx;
+}
+
+.title {
+  font-size: 38rpx;
+  font-weight: 700;
+  color: #1a4a5c;
+  line-height: 1.35;
+  display: block;
+}
+
+.date-pill {
+  display: inline-block;
+  margin-top: 16rpx;
+  padding: 8rpx 20rpx;
+  font-size: 24rpx;
+  color: #143d52;
+  background: linear-gradient(90deg, #b8e8f5, #7ec8e8);
+  border-radius: 999rpx;
+  border: 1rpx solid rgba(100, 180, 210, 0.45);
+}
+
+.sec-h {
+  display: block;
+  margin-top: 28rpx;
+  font-size: 30rpx;
+  font-weight: 600;
+  color: #1a4a5c;
+}
+
+.sec-p {
+  display: block;
+  margin-top: 12rpx;
+  font-size: 28rpx;
+  color: #3d5a6a;
+  line-height: 1.65;
+}
+
+.tips {
+  margin-top: 32rpx;
+  padding: 20rpx;
+  background: rgba(135, 204, 232, 0.12);
+  border-radius: 16rpx;
+  border: 1rpx solid rgba(160, 216, 239, 0.5);
+}
+
+.tips-h {
+  font-size: 26rpx;
+  font-weight: 600;
+  color: #1a4a5c;
+  display: block;
+}
+
+.tip-line {
+  display: block;
+  margin-top: 12rpx;
+  font-size: 26rpx;
+  color: #5a8aa0;
+  line-height: 1.5;
+}

@@ -1,0 +1,56 @@
+<view class="page">
+  <view class="hero-panel guofeng-frame">
+    <view class="hero-inner">
+      <view class="location">
+        <text>{{parkName}}</text>
+      </view>
+      <image class="hero-img" src="{{heroImg}}" mode="aspectFill" />
+    </view>
+  </view>
+
+  <view class="menu board guofeng-frame">
+    <view class="menu-grid">
+      <view class="menu-item" wx:for="{{menus}}" wx:key="name" bindtap="onMenuTap" data-name="{{item.name}}">
+        <view class="menu-icon-wrap">
+          <image class="menu-icon" src="{{item.img}}" mode="aspectFill" />
+        </view>
+        <text class="menu-text">{{item.name}}</text>
+      </view>
+    </view>
+  </view>
+
+  <view class="section-head guofeng-title">
+    <view class="title-bar"></view>
+    <text class="section-title">游玩攻略</text>
+    <text class="more" bindtap="onGuideMore">更多 ></text>
+  </view>
+  <view class="guide-wrap guofeng-frame">
+    <view class="guide-grid">
+      <view class="guide-tile" wx:for="{{guides}}" wx:key="slug" bindtap="onGuideTap" data-slug="{{item.slug}}">
+        <view class="guide-img-wrap">
+          <image class="guide-img" src="{{item.img}}" mode="aspectFill" />
+        </view>
+        <view class="guide-mask"></view>
+        <text class="guide-cap">{{item.title}}</text>
+      </view>
+    </view>
+  </view>
+
+  <view class="section-head guofeng-title">
+    <view class="title-bar"></view>
+    <text class="section-title">热门活动</text>
+  </view>
+  <scroll-view class="act-scroll" scroll-x enable-flex>
+    <view class="act-row">
+      <view class="act-card guofeng-frame" wx:for="{{activities}}" wx:key="slug" bindtap="onActivityTap" data-slug="{{item.slug}}">
+        <image class="act-img" src="{{item.img}}" mode="aspectFill" />
+        <view class="act-body">
+          <text class="act-title">{{item.title}}</text>
+          <text class="act-sub">{{item.sub}}</text>
+          <view class="act-tag">{{item.date}}</view>
+        </view>
+      </view>
+    </view>
+  </scroll-view>
+  <view class="safe-bottom"></view>
+</view>

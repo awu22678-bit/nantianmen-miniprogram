@@ -1,0 +1,148 @@
+.page {
+  min-height: 100vh;
+  padding: 24rpx;
+  padding-bottom: calc(140rpx + env(safe-area-inset-bottom));
+  background: #fdf8f2;
+  box-sizing: border-box;
+}
+
+.guofeng-frame {
+  border: 2rpx solid rgba(201, 162, 39, 0.55);
+  border-radius: 24rpx;
+  overflow: hidden;
+  background: #fffef8;
+  margin-bottom: 24rpx;
+}
+
+.img-wrap {
+  width: 100%;
+  background: #f0ebe3;
+}
+
+.main-img {
+  width: 100%;
+  display: block;
+}
+
+.info {
+  padding: 28rpx;
+}
+
+.title {
+  font-size: 34rpx;
+  font-weight: 700;
+  color: #222;
+  display: block;
+}
+
+.price {
+  font-size: 40rpx;
+  font-weight: 700;
+  color: #e67e22;
+  margin-top: 16rpx;
+  display: block;
+}
+
+.stats {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16rpx 24rpx;
+  margin-top: 20rpx;
+}
+
+.stat-i {
+  font-size: 24rpx;
+  color: #888;
+}
+
+.desc {
+  font-size: 28rpx;
+  color: #666;
+  margin-top: 20rpx;
+  display: block;
+  line-height: 1.5;
+  white-space: pre-wrap;
+}
+
+.block {
+  padding: 24rpx 28rpx 32rpx;
+}
+
+.block-t {
+  font-size: 30rpx;
+  font-weight: 700;
+  color: #222;
+  display: block;
+  margin-bottom: 16rpx;
+}
+
+.rev {
+  padding: 20rpx 0;
+  border-bottom: 1rpx solid #eee;
+}
+
+.rev:last-child {
+  border-bottom: none;
+}
+
+.rev-h {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.rev-u {
+  font-size: 26rpx;
+  color: #444;
+}
+
+.rev-s {
+  font-size: 22rpx;
+  color: #e67e22;
+  letter-spacing: 2rpx;
+}
+
+.rev-c {
+  font-size: 26rpx;
+  color: #666;
+  margin-top: 10rpx;
+  line-height: 1.45;
+}
+
+.bar {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  padding: 16rpx 24rpx calc(16rpx + env(safe-area-inset-bottom));
+  background: rgba(255, 255, 255, 0.98);
+  border-top: 1rpx solid #e8dfd3;
+  display: flex;
+  gap: 20rpx;
+  box-sizing: border-box;
+}
+
+.btn-cart {
+  flex: 1;
+  background: #fff;
+  color: #c08040;
+  border: 2rpx solid #c08040 !important;
+  border-radius: 999rpx !important;
+  font-size: 28rpx;
+}
+
+.btn-cart::after {
+  border: none;
+}
+
+.btn-buy {
+  flex: 1;
+  background: linear-gradient(90deg, #e67e22, #f39c12);
+  color: #fff;
+  border-radius: 999rpx !important;
+  font-size: 28rpx;
+}
+
+.btn-buy::after {
+  border: none;
+}

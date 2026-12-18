@@ -1,0 +1,17 @@
+<view class="page">
+  <view wx:if="{{list.length}}" class="list">
+    <view class="card" wx:for="{{list}}" wx:key="rid">
+      <image class="thumb" src="{{item.img}}" mode="aspectFill" />
+      <view class="mid">
+        <text class="title">{{item.title}}</text>
+        <text class="sub">订单 {{item.orderId}} · 共 {{item.qty}} 件</text>
+        <button class="btn" size="mini" data-rid="{{item.rid}}" bindtap="onReview">去评价</button>
+      </view>
+    </view>
+  </view>
+  <view wx:else class="empty">
+    <text class="t">暂无待评价商品</text>
+    <text class="s">在商城下单并支付成功后，可在此评价</text>
+    <button class="go" bindtap="goMall">去商城</button>
+  </view>
+</view>

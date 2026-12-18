@@ -1,0 +1,52 @@
+<scroll-view class="page" scroll-y>
+  <block wx:if="{{showHotspots}}">
+    <view class="poster-box">
+      <image class="poster" src="{{posterSrc}}" mode="widthFix" />
+      <view
+        wx:for="{{hotspots}}"
+        wx:key="key"
+        class="hotspot"
+        style="{{item.boxStyle}}"
+        data-key="{{item.key}}"
+        bindtap="onHotspotTap"
+      />
+    </view>
+    <view class="card guofeng-frame card-below-poster">
+      <text class="sec-h">区域解说</text>
+      <text
+        class="explain-body {{explainExpanded ? '' : 'explain-body--clamp'}}"
+      >{{explainText}}</text>
+      <view
+        wx:if="{{explainNeedToggle}}"
+        class="explain-toggle"
+        bindtap="toggleExplain"
+      >
+        <text class="explain-toggle-text">{{explainExpanded ? "收起" : "展开阅读全部"}}</text>
+        <text class="explain-toggle-arr">{{explainExpanded ? " ∧" : " ∨"}}</text>
+      </view>
+      <text class="poster-hint">点击上图各块区域，查看简短解说与温馨提示</text>
+    </view>
+  </block>
+  <block wx:else>
+    <image class="poster" src="{{posterSrc}}" mode="widthFix" />
+    <view class="card guofeng-frame">
+      <text class="sec-h">区域解说</text>
+      <text
+        class="explain-body {{explainExpanded ? '' : 'explain-body--clamp'}}"
+      >{{explainText}}</text>
+      <view
+        wx:if="{{explainNeedToggle}}"
+        class="explain-toggle"
+        bindtap="toggleExplain"
+      >
+        <text class="explain-toggle-text">{{explainExpanded ? "收起" : "展开阅读全部"}}</text>
+        <text class="explain-toggle-arr">{{explainExpanded ? " ∧" : " ∨"}}</text>
+      </view>
+      <view class="tips">
+        <text class="tips-h">温馨提示</text>
+        <text wx:for="{{tips}}" wx:key="*this" class="tip-line">{{item}}</text>
+      </view>
+    </view>
+  </block>
+  <view class="bottom-pad"></view>
+</scroll-view>

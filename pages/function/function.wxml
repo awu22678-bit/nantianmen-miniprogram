@@ -1,0 +1,20 @@
+<scroll-view class="page" scroll-y>
+  <view class="hub-sub">点击下方条目查看路线、设施与注意事项（祝您旅游愉快）</view>
+  <view
+    class="hub-item guofeng-frame"
+    wx:for="{{hubItems}}"
+    wx:key="slug"
+    bindtap="onOpenHubItem"
+    data-slug="{{item.slug}}"
+  >
+    <image class="hub-img" src="{{item.img}}" mode="aspectFill" />
+    <view class="hub-text">
+      <text class="hub-t">{{item.title}}</text>
+      <text class="hub-s">{{item.summary}}</text>
+    </view>
+    <text class="hub-arr">›</text>
+  </view>
+  <view class="map-block">
+    <image class="map" src="{{mapSrc}}" mode="widthFix" />
+  </view>
+</scroll-view>

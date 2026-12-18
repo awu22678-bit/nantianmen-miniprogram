@@ -1,0 +1,9 @@
+<view class="page">
+  <view class="card guofeng-frame">
+    <text class="title">{{title}}</text>
+    <text class="sec-h">解说</text>
+    <text class="sec-p">{{explain}}</text>
+    <text class="sec-h tips-h2">温馨提示</text>
+    <text class="tip">{{tip}}</text>
+  </view>
+</view>
